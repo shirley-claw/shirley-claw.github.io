@@ -55,7 +55,9 @@
   <div class="wrap"><button class="x" id="x">Zavrieť</button><div class="in" id="app"></div></div>`;
   const app = root.getElementById('app');
   root.getElementById('x').onclick = () => { host.style.display = 'none'; };
-  window.__zadarmo = { show: () => { host.style.display = ''; } };
+  // plain-data mirror of the UI, read by the home server
+  const pub = { log: '', done: false, stops: [], leg: [], tickets: [] };
+  window.__zadarmo = { show: () => { host.style.display = ''; }, state: pub, abort: () => {} };
 
   const fr = document.createElement('iframe');
   fr.style.cssText = 'position:fixed;left:-12000px;top:0;width:1100px;height:900px;border:0';
@@ -99,7 +101,7 @@
     root.getElementById('go').onclick = findTrains;
   }
 
-  const log = t => { const el = root.getElementById('log'); if (el) el.textContent = t; };
+  const log = t => { pub.log = t; const el = root.getElementById('log'); if (el) el.textContent = t; };
 
   // ---------- ZSSK driving ----------
   async function until(pred, ms = 40000, what = 'odpoveď ZSSK') {
@@ -235,9 +237,9 @@
       // results start at the chosen time, so the first direct one is the closest departure
       const c = conns.find(c => c.legs.length === 1);
       if (!c) { log(conns.length ? 'Najbližšie spojenia sú len s prestupom, skús iný čas.' : 'ZSSK nič nenašla. Skontroluj stanice.'); return; }
-      analyze(c);
+      await analyze(c);
     } catch (e) { log('Chyba: ' + e.message); }
-    finally { if (btn.isConnected) btn.disabled = false; }
+    finally { pub.done = true; if (btn.isConnected) btn.disabled = false; }
   }
 
   async function analyze(c) {
@@ -247,11 +249,14 @@
       <button class="ghost" id="back">Späť</button>`;
     root.getElementById('back').onclick = () => { stop = true; formView(); };
     let stop = false;
+    window.__zadarmo.abort = () => { stop = true; };
+    Object.assign(pub, { title: `${c.legs[0].from} → ${c.legs[0].to}`, sub: `${train}, odchod ${c.legs[0].dep}, ${fmtDate(st.date)}` });
     let S;
     try { S = await stopsOf(c.g); } catch (e) { return log('Chyba: ' + e.message); }
     const n = S.length - 1;
     const leg = Array(n).fill('');        // '', 'wip', 'free', 'paid'
     const tickets = [];
+    Object.assign(pub, { stops: S, leg, tickets });
     const draw = () => {
       root.getElementById('stops').innerHTML = S.map((s, i) => `<li class="stop"><b>${esc(s.time)}</b>${esc(s.name)}</li>` +
         (i < n ? `<li class="leg ${leg[i]}"></li>` : '')).join('');
