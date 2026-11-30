@@ -35,6 +35,7 @@ button:hover{border-color:#999}.big{background:var(--acc);border-color:var(--acc
 .reveal{text-align:center;padding:40px 18px}.reveal .name{font-size:34px;font-weight:700;color:var(--acc);margin:10px 0}
 .gift{font-size:56px}.note{white-space:pre-wrap;color:#444;margin-top:14px}
 .small{font-size:13px;color:var(--mut)}
+.chk{margin:0}.chk input{width:auto;margin:0 6px 0 0}
 details summary{cursor:pointer;color:var(--mut);font-size:13px}
 </style></head><body><main id="app"></main>
 <script>
@@ -52,24 +53,36 @@ function draw(names,bad){ // random derangement respecting exclusions; backtrack
   for(const b of cand)if(!used[b]&&ok(a,b)){used[b]=true;res[a]=b;if(go(k+1))return true;used[b]=false}return false};
  return go(0)?res:null}
 
+function drawLoop(names,bad){ // one closed circle through everyone; bounded random restarts
+ const n=names.length,shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ for(let t=0;t<300;t++){let steps=0;const path=[Math.random()*n|0],used=new Set(path);
+  const go=()=>{if(++steps>3000)return false;const a=path[path.length-1];if(path.length===n)return !bad.has(a+'|'+path[0]);
+   for(const b of shuf([...names.keys()]))if(!used.has(b)&&!bad.has(a+'|'+b)){used.add(b);path.push(b);if(go())return true;path.pop();used.delete(b)}return false};
+  if(go()){const res=[];path.forEach((a,i)=>res[a]=path[(i+1)%n]);return res}
+  if(steps<=3000)return null}
+ return null}
+
 function setup(){const s=JSON.parse(localStorage.santa||'{}');
  app.innerHTML=`<h1>Elf<span>less</span></h1><p class="sub">Secret Santa without the sign-up. Type the names, press Draw, send everyone their own link. No accounts, no emails, nothing stored online.</p>
  <div class="card"><label>Who's in? <span class="hint">one name per line</span></label><textarea id="names" placeholder="Anna&#10;Ben&#10;Cara&#10;Dan">${esc(s.names||'')}</textarea></div>
  <div class="card"><label>Who shouldn't draw whom? <span class="hint">optional, e.g. couples: <b>Anna - Ben</b> (works both ways)</span></label><textarea id="ex" placeholder="Anna - Ben">${esc(s.ex||'')}</textarea></div>
  <div class="card"><label>Message for everyone <span class="hint">optional: budget, date, place</span></label><input id="msg" placeholder="Budget €20 · exchange on Dec 20 at Cara's" value="${esc(s.msg||'')}"></div>
+ <div class="card"><label class="chk"><input type="checkbox" id="loop"${s.loop?' checked':''}> One big circle <span class="hint">for opening presents in a chain: everyone gets a turn and the last gift goes back to the first person</span></label></div>
  <div class="row"><button class="big" id="go">Draw names</button><span class="small">You won't see who got whom.</span></div><div class="err" id="err"></div><div id="out"></div>
  <details style="margin-top:28px"><summary>How does it work?</summary><p class="small">The draw happens in your browser. Each link carries only that person's match, lightly scrambled so it isn't readable at a glance, so there is no server or sign-up. Anyone who opens a link sees that one match, so send each link privately. Drawing again gives everyone new matches; send the new links.</p></details>`;
  $('#go').onclick=run}
-function run(){const names=[...new Set($('#names').value.split('\n').map(s=>s.trim()).filter(Boolean))],exT=$('#ex').value,msg=$('#msg').value.trim();
- localStorage.santa=JSON.stringify({names:$('#names').value,ex:exT,msg});
+function run(){const names=$('#names').value.split('\n').map(s=>s.trim()).filter(Boolean),exT=$('#ex').value,msg=$('#msg').value.trim(),loop=$('#loop').checked;
+ localStorage.santa=JSON.stringify({names:$('#names').value,ex:exT,msg,loop});
  const err=$('#err');err.textContent='';$('#out').innerHTML='';
+ const low=names.map(n=>n.toLowerCase()),dup=names.filter((n,i)=>low.indexOf(low[i])!==i);
+ if(dup.length){err.textContent='Listed twice: '+[...new Set(dup)].join(', ')+'. If they are different people, add an initial, e.g. Anna K.';return}
  if(names.length<3){err.textContent='Add at least 3 names.';return}
  const idx=Object.fromEntries(names.map((n,i)=>[n.toLowerCase(),i])),bad=new Set(),unknown=[];
- for(const line of exT.split('\n')){const p=line.split(/\s*(?:-|–|,|&|\+|\bx\b)\s*/).map(s=>s.trim()).filter(Boolean);if(p.length<2)continue;
+ for(const line of exT.split('\n')){const p=line.split(/\s+(?:-|–|x)\s+|\s*[,&+]\s*/).map(s=>s.trim()).filter(Boolean).flatMap(x=>idx[x.toLowerCase()]!=null?[x]:x.split(/\s*[-–]\s*/).filter(Boolean));if(p.length<2)continue;
   const ids=p.map(x=>idx[x.toLowerCase()]);p.forEach((x,i)=>{if(ids[i]==null)unknown.push(x)});
   for(const a of ids)for(const b of ids)if(a!=null&&b!=null&&a!==b)bad.add(a+'|'+b)}
  if(unknown.length){err.textContent='Not in the list: '+[...new Set(unknown)].join(', ');return}
- const r=draw(names,bad);if(!r){err.textContent='No draw is possible with those rules. Remove a rule or add people.';return}
+ const r=(loop?drawLoop:draw)(names,bad);if(!r){err.textContent=loop?'No single circle found with those rules. Remove a rule or untick One big circle.':'No draw is possible with those rules. Remove a rule or add people.';return}
  const base=location.href.split('#')[0];
  $('#out').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Send each person their link</b><button id="all">Copy all</button></div>${names.map((n,i)=>`<div class="link"><b>${esc(n)}</b><input readonly value="${base}#r=${enc({f:n,t:names[r[i]],m:msg})}"><button data-c="${i}">Copy</button></div>`).join('')}</div>`;
  const links=[...document.querySelectorAll('.link input')].map(i=>i.value);
