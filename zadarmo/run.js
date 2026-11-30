@@ -258,56 +258,60 @@
     const tickets = [];
     Object.assign(pub, { stops: S, leg, tickets });
     const draw = () => {
+      // neighbouring segments with the same verdict are shown as one line
+      tickets.length = 0;
+      leg.forEach((v, x) => {
+        if (v !== 'free' && v !== 'paid' && v !== 'unknown') return;
+        const p = tickets[tickets.length - 1], price = (segPrice[x] || 0);
+        if (p && p.kind === v && p.b === x && !whole) { p.b = x + 1; p.price += price; p.split = true; }
+        else if (p && whole && p.b === x) p.b = x + 1;
+        else tickets.push({ a: x, b: x + 1, free: v === 'free', kind: v, price, split: false });
+      });
       root.getElementById('stops').innerHTML = S.map((s, i) => `<li class="stop"><b>${esc(s.time)}</b>${esc(s.name)}</li>` +
         (i < n ? `<li class="leg ${leg[i]}"></li>` : '')).join('');
       root.getElementById('plan').innerHTML = tickets.length ? '<b>Čo kúpiť:</b>' + tickets.map(t =>
-        `<div class="tk ${t.free ? 'free' : 'paid'}">${t.free ? 'Zadarmo' + (t.price ? ` (+${t.price.toFixed(2)} € miestenka)` : '') : 'Vypredané, kúp platený študentský'}: ${esc(S[t.a].name)} → ${esc(S[t.b].name)}</div>`).join('') : '';
+        `<div class="tk ${t.free ? 'free' : 'paid'}">${esc(ticketText(t))}: ${esc(S[t.a].name)} → ${esc(S[t.b].name)}</div>`).join('') : '';
     };
+    const ticketText = t => t.kind === 'unknown' ? 'Nepodarilo sa overiť' : !t.free ? 'Vypredané, kúp platený študentský'
+      : 'Zadarmo' + (t.price ? ` (+ miestenka ${t.split ? 'po úsekoch spolu ' : ''}${t.price.toFixed(2)} €)` : '') + (t.split ? ', overené po úsekoch' : '');
+    let whole = false;
+    const segPrice = [];
     draw();
     const cache = {};
     let calls = 0;
-    const isFree = async (a, b) => {
-      const k = a + '-' + b;
-      if (!(k in cache)) {
-        if (stop) throw new Error('zastavené');
-        for (let x = a; x < b; x++) if (!leg[x]) leg[x] = 'wip';
-        draw();
-        log(`Kontrolujem ${S[a].name} → ${S[b].name}… (${++calls}. kontrola)`);
-        let r = await check(S[a], S[b], train);
-        if (r.status === 'error') { await sleep(1500); r = await check(S[a], S[b], train); }
-        if (r.status === 'error') throw new Error(`${S[a].name} → ${S[b].name}: ${r.msg}`);
-        cache[k] = r; (window.__zadarmo.log = window.__zadarmo.log || []).push([S[a].name, S[b].name, r]);
-        for (let x = a; x < b; x++) if (leg[x] === 'wip') leg[x] = '';
-      }
-      return cache[k];
+    const checkSeg = async (a, b) => {
+      if (stop) throw new Error('zastavené');
+      for (let x = a; x < b; x++) leg[x] = 'wip';
+      draw();
+      log(`Kontrolujem ${S[a].name} → ${S[b].name}… (${++calls}. kontrola)`);
+      const t0 = Date.now(), tryOnce = () => check(S[a], S[b], train).catch(e => ({ status: 'error', msg: e.message }));
+      let r = await tryOnce();
+      if (r.status === 'error' && !stop) { await sleep(1500); r = await tryOnce(); }
+      for (let x = a; x < b; x++) leg[x] = '';
+      (window.__zadarmo.log = window.__zadarmo.log || []).push([S[a].name, S[b].name, r, Date.now() - t0]);
+      return r;
     };
     try {
-      let i = 0;
-      while (i < n) {
-        const full = await isFree(i, n);
-        if (full.status === 'free') { for (let x = i; x < n; x++) leg[x] = 'free'; tickets.push({ a: i, b: n, free: true, price: full.price }); i = n; break; }
-        // binary search the farthest stop j with a free ticket i→j
-        let lo = i, hi = n; // i→lo free (lo=i trivially), i→hi not free
-        while (hi - lo > 1) {
-          const mid = (lo + hi) >> 1;
-          if ((await isFree(i, mid)).status === 'free') lo = mid; else hi = mid;
+      // whole trip first; if that isn't free, one segment at a time
+      const full = await checkSeg(0, n);
+      if (full.status === 'error') throw new Error(`${S[0].name} → ${S[n].name}: ${full.msg}`);
+      if (full.status === 'free' && !window.__zadarmoForceSegments) {
+        whole = true; leg.fill('free'); segPrice[0] = full.price || 0;
+      } else if (n === 1) leg[0] = full.status === 'free' ? 'free' : 'paid';
+      else {
+        let errors = 0;
+        for (let i = 0; i < n; i++) {
+          const r = await checkSeg(i, i + 1);
+          leg[i] = r.status === 'free' ? 'free' : r.status === 'soldout' ? 'paid' : 'unknown';
+          segPrice[i] = r.price || 0;
+          draw();
+          if (r.status === 'error' && ++errors >= 3) throw new Error('ZSSK neodpovedá, skús neskôr. ' + r.msg);
         }
-        if (lo > i) { for (let x = i; x < lo; x++) leg[x] = 'free'; tickets.push({ a: i, b: lo, free: true, price: cache[i + '-' + lo].price }); i = lo; }
-        else {
-          if (!cache[i + '-' + (i + 1)]) await isFree(i, i + 1);
-          leg[i] = 'paid';
-          const prev = tickets[tickets.length - 1];
-          if (prev && !prev.free && prev.b === i) prev.b = i + 1;
-          else tickets.push({ a: i, b: i + 1, free: false });
-          i++;
-        }
-        draw();
       }
       draw();
-      const allFree = tickets.length === 1 && tickets[0].free;
-      log(allFree ? 'Celý úsek je ešte zadarmo 🎉 Kúp ho normálne na ZSSK.' :
-        `Hotovo (${calls} kontrol). Zelené úseky kúp ako bezplatné lístky, na červené platený študentský. Kúpiš ich na ZSSK, táto stránka nič nekupuje.`);
-    } catch (e) { draw(); log((stop ? '' : 'Chyba: ') + e.message); }
+      log(whole ? 'Celý úsek je ešte zadarmo 🎉 Kúp ho normálne na ZSSK.' :
+        `Hotovo (${calls} kontrol). Zelené úseky kúp ako bezplatné lístky, na červené platený študentský. Ak ZSSK spojený zelený úsek nepustí, kúp ho po jednotlivých staniciach. Kúpiš ich na ZSSK, táto stránka nič nekupuje.`);
+    } catch (e) { draw(); log((stop ? 'Čiastočný výsledok: ' : 'Chyba: ') + e.message); }
   }
 
   formView();
