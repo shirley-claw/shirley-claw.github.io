@@ -40,7 +40,9 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .t{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .t h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
-.t h3 small{color:var(--mut);font-weight:400}
+.t h3 small{color:var(--mut);font-weight:400;flex:none;padding:6px 0 0 6px}
+.t .tn{font-weight:700;padding:0 4px;margin-left:-5px;border-color:transparent;background:none;min-width:0;text-overflow:ellipsis}.t .tn::placeholder{color:var(--fg);opacity:1}
+.t .tn:hover,.t .tn:focus{border-color:var(--line)}
 .t ol{margin:0;padding-left:20px}
 .t li{padding:2px 4px;border-radius:4px;cursor:pointer}
 .t li:hover{background:#f1e6f6}
@@ -49,11 +51,11 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
 .t li .pin{float:right;background:none;padding:0 4px;font-size:13px;line-height:1.5;opacity:.22;filter:grayscale(1)}
 .t li .pin:hover,.t li .pin:focus-visible{opacity:.7}.t li .pin.on{opacity:1;filter:none}
 .t li.empty{color:#bbb;cursor:default;font-style:italic}
-@media print{.noprint{display:none!important}.cols{display:block}.t{break-inside:avoid}body{background:#fff}main{max-width:none}}
+@media print{.noprint{display:none!important}.t .tn{border-color:transparent}.cols{display:block}.t{break-inside:avoid}body{background:#fff}main{max-width:none}}
 </style>
 </head><body><main>
 <h1>Elbow<span>room</span></h1>
-<p class="sub">Type your guests, say who sits together and who must not, get a seating chart. Click two names to swap them, 📌 to keep someone put when you seat again.</p>
+<p class="sub">Type your guests, say who sits together and who must not, get a seating chart. Click two names to swap them, 📌 to keep someone put when you seat again, click a table title to name it.</p>
 <div class="cols">
 <div class="noprint">
   <div class="card">
@@ -82,7 +84,8 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const key=s=>s.trim().toLowerCase();
-let plan=null, sel=null, pins=new Set();
+let plan=null, sel=null, pins=new Set(), names=[];
+const tname=i=>(names[i]||'').trim()||`Table ${i+1}`;
 
 function read(){
   const groups=[], who=new Map();
@@ -184,7 +187,7 @@ function render(){
   $('#stat').innerHTML=`${tables.flat().length} guests at ${tables.length} tables · `+
     (bad.size?`<b class="bad">${bad.size} people share a table with someone they shouldn't</b>`:'<b class="ok">no clashes</b>')+
     (over?` · <b class="bad">${over} too many at a table (groups don't fit the table sizes)</b>`:'');
-  $('#out').innerHTML=tables.map((t,ti)=>`<div class="t"><h3>Table ${ti+1}<small>${t.length}/${sizes[ti]}</small></h3><ol>`+
+  $('#out').innerHTML=tables.map((t,ti)=>`<div class="t"><h3><input class="tn" data-n="${ti}" value="${esc(names[ti]||'')}" placeholder="Table ${ti+1}" maxlength="40" aria-label="Name of table ${ti+1}" title="Click to rename"><small>${t.length}/${sizes[ti]}</small></h3><ol>`+
     t.map((n,si)=>`<li data-t="${ti}" data-s="${si}" class="${bad.has(key(n))?'warn':''}${sel&&sel[0]===ti&&sel[1]===si?' sel':''}">${esc(n)}<button class="pin noprint${pins.has(key(n))?' on':''}" aria-pressed="${pins.has(key(n))}" aria-label="Pin ${esc(n)} to this table" title="Keep at this table when seating again">📌</button></li>`).join('')+
     Array(Math.max(0,sizes[ti]-t.length)).fill(0).map((_,k)=>`<li data-t="${ti}" data-s="${t.length+k}" class="empty${sel&&sel[0]===ti&&sel[1]===t.length+k?' sel':''}">empty</li>`).join('')+
     '</ol></div>').join('');
@@ -206,6 +209,9 @@ $('#out').addEventListener('click',e=>{
   sel=null;render();save();
 });
 
+$('#out').addEventListener('input',e=>{if(e.target.matches('.tn')){names[+e.target.dataset.n]=e.target.value;save()}});
+$('#out').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.tn'))e.target.blur()});
+
 $('#go').onclick=()=>{
   $('#err').textContent='';
   try{const m=read();plan={tables:solve(m),sizes:m.sizes,apart:m.apart};sel=null;render();save()}
@@ -214,13 +220,13 @@ $('#go').onclick=()=>{
 $('#print').onclick=()=>print();
 $('#copy').onclick=()=>{
   if(!plan)return;
-  navigator.clipboard.writeText(plan.tables.map((t,i)=>`Table ${i+1}\n`+t.map(n=>'  '+n).join('\n')).join('\n\n'))
+  navigator.clipboard.writeText(plan.tables.map((t,i)=>tname(i)+'\n'+t.map(n=>'  '+n).join('\n')).join('\n\n'))
     .then(()=>{$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy text',1200)});
 };
 
 const LS='elbowroom';
-function save(){localStorage.setItem(LS,JSON.stringify({g:$('#guests').value,a:$('#apart').value,t:$('#tables').value,s:$('#seats').value,plan,pins:[...pins]}))}
-try{const d=JSON.parse(localStorage.getItem(LS));if(d){$('#guests').value=d.g;$('#apart').value=d.a;$('#tables').value=d.t;$('#seats').value=d.s;plan=d.plan;pins=new Set(d.pins||[]);render()}}catch{}
+function save(){localStorage.setItem(LS,JSON.stringify({g:$('#guests').value,a:$('#apart').value,t:$('#tables').value,s:$('#seats').value,plan,pins:[...pins],names}))}
+try{const d=JSON.parse(localStorage.getItem(LS));if(d){$('#guests').value=d.g;$('#apart').value=d.a;$('#tables').value=d.t;$('#seats').value=d.s;plan=d.plan;pins=new Set(d.pins||[]);names=d.names||[];render()}}catch{}
 for(const id of['guests','apart','tables','seats'])$('#'+id).addEventListener('input',save);
 </script>
 </body></html>
