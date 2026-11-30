@@ -46,12 +46,14 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
 .t li:hover{background:#f1e6f6}
 .t li.sel{background:var(--acc);color:#fff}
 .t li.warn{color:var(--bad)}
+.t li .pin{float:right;background:none;padding:0 4px;font-size:13px;line-height:1.5;opacity:.22;filter:grayscale(1)}
+.t li .pin:hover,.t li .pin:focus-visible{opacity:.7}.t li .pin.on{opacity:1;filter:none}
 .t li.empty{color:#bbb;cursor:default;font-style:italic}
 @media print{.noprint{display:none!important}.cols{display:block}.t{break-inside:avoid}body{background:#fff}main{max-width:none}}
 </style>
 </head><body><main>
 <h1>Elbow<span>room</span></h1>
-<p class="sub">Type your guests, say who sits together and who must not, get a seating chart. Click two names to swap them.</p>
+<p class="sub">Type your guests, say who sits together and who must not, get a seating chart. Click two names to swap them, 📌 to keep someone put when you seat again.</p>
 <div class="cols">
 <div class="noprint">
   <div class="card">
@@ -80,7 +82,7 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const key=s=>s.trim().toLowerCase();
-let plan=null, sel=null;
+let plan=null, sel=null, pins=new Set();
 
 function read(){
   const groups=[], who=new Map();
@@ -104,7 +106,20 @@ function read(){
   if(total>room)throw `${total} guests but only ${room} seats`;
   const big=groups.find(g=>g.length>S);
   if(big)throw `"${big.join(', ')}" is bigger than a table`;
-  return {groups,apart,T,sizes,who};
+  return pinned({groups,apart,T,sizes,who});
+}
+
+// Pinned people stay at their table; the rest of their group follows the first pinned one.
+function pinned(m){
+  const at=new Map();
+  if(plan)plan.tables.forEach((t,ti)=>t.forEach(n=>{if(ti<m.T&&pins.has(key(n)))at.set(key(n),ti)}));
+  const groups=[],fix=[],who=new Map();
+  for(const g of m.groups){
+    const home=g.map(n=>at.get(key(n))).find(t=>t!==undefined), by=new Map();
+    for(const n of g){const t=at.has(key(n))?at.get(key(n)):home;if(!by.has(t))by.set(t,[]);by.get(t).push(n)}
+    for(const[t,ns]of by){for(const n of ns)who.set(key(n),groups.length);groups.push(ns);fix.push(t)}
+  }
+  return {...m,groups,fix,who};
 }
 
 // "8" = every table; "8, 8, 10" or "3x8, 2x10" = one entry per table.
@@ -138,13 +153,15 @@ function solve(m){
   const n=m.groups.length;let a=Array.from({length:n},(_,i)=>i%m.T);
   // largest groups first, into the emptiest table
   const load=Array(m.T).fill(0);
-  [...m.groups.keys()].sort((x,y)=>m.groups[y].length-m.groups[x].length).forEach(i=>{
-    const free=m.sizes.map((z,k)=>z-load[k]),t=free.indexOf(Math.max(...free));a[i]=t;load[t]+=m.groups[i].length});
+  m.fix.forEach((t,i)=>{if(t!==undefined){a[i]=t;load[t]+=m.groups[i].length}});
+  const free=[...m.groups.keys()].filter(i=>m.fix[i]===undefined), f=free.length;
+  free.sort((x,y)=>m.groups[y].length-m.groups[x].length).forEach(i=>{
+    const left=m.sizes.map((z,k)=>z-load[k]),t=left.indexOf(Math.max(...left));a[i]=t;load[t]+=m.groups[i].length});
   let c=cost(a,m),best=a.slice(),bc=c;
-  for(let it=0,temp=50;it<40000&&bc>0.5;it++,temp*=.9997){
-    const b=a.slice(),i=Math.random()*n|0;
+  for(let it=0,temp=50;f&&it<40000&&bc>0.5;it++,temp*=.9997){
+    const b=a.slice(),i=free[Math.random()*f|0];
     if(Math.random()<.5)b[i]=Math.random()*m.T|0;
-    else{const j=Math.random()*n|0;[b[i],b[j]]=[b[j],b[i]]}
+    else{const j=free[Math.random()*f|0];[b[i],b[j]]=[b[j],b[i]]}
     const d=cost(b,m);
     if(d<=c||Math.random()<Math.exp((c-d)/temp)){a=b;c=d;if(c<bc){bc=c;best=a.slice()}}
   }
@@ -168,13 +185,17 @@ function render(){
     (bad.size?`<b class="bad">${bad.size} people share a table with someone they shouldn't</b>`:'<b class="ok">no clashes</b>')+
     (over?` · <b class="bad">${over} too many at a table (groups don't fit the table sizes)</b>`:'');
   $('#out').innerHTML=tables.map((t,ti)=>`<div class="t"><h3>Table ${ti+1}<small>${t.length}/${sizes[ti]}</small></h3><ol>`+
-    t.map((n,si)=>`<li data-t="${ti}" data-s="${si}" class="${bad.has(key(n))?'warn':''}${sel&&sel[0]===ti&&sel[1]===si?' sel':''}">${esc(n)}</li>`).join('')+
+    t.map((n,si)=>`<li data-t="${ti}" data-s="${si}" class="${bad.has(key(n))?'warn':''}${sel&&sel[0]===ti&&sel[1]===si?' sel':''}">${esc(n)}<button class="pin noprint${pins.has(key(n))?' on':''}" aria-pressed="${pins.has(key(n))}" aria-label="Pin ${esc(n)} to this table" title="Keep at this table when seating again">📌</button></li>`).join('')+
     Array(Math.max(0,sizes[ti]-t.length)).fill(0).map((_,k)=>`<li data-t="${ti}" data-s="${t.length+k}" class="empty${sel&&sel[0]===ti&&sel[1]===t.length+k?' sel':''}">empty</li>`).join('')+
     '</ol></div>').join('');
 }
 
 $('#out').addEventListener('click',e=>{
   const li=e.target.closest('li');if(!li)return;
+  if(e.target.closest('.pin')){
+    const k=key(plan.tables[+li.dataset.t][+li.dataset.s]);
+    pins.has(k)?pins.delete(k):pins.add(k);render();save();return;
+  }
   const p=[+li.dataset.t,+li.dataset.s];
   if(!sel){if(!li.classList.contains('empty'))sel=p;render();return}
   if(sel[0]!==p[0]||sel[1]!==p[1]){
@@ -198,8 +219,8 @@ $('#copy').onclick=()=>{
 };
 
 const LS='elbowroom';
-function save(){localStorage.setItem(LS,JSON.stringify({g:$('#guests').value,a:$('#apart').value,t:$('#tables').value,s:$('#seats').value,plan}))}
-try{const d=JSON.parse(localStorage.getItem(LS));if(d){$('#guests').value=d.g;$('#apart').value=d.a;$('#tables').value=d.t;$('#seats').value=d.s;plan=d.plan;render()}}catch{}
+function save(){localStorage.setItem(LS,JSON.stringify({g:$('#guests').value,a:$('#apart').value,t:$('#tables').value,s:$('#seats').value,plan,pins:[...pins]}))}
+try{const d=JSON.parse(localStorage.getItem(LS));if(d){$('#guests').value=d.g;$('#apart').value=d.a;$('#tables').value=d.t;$('#seats').value=d.s;plan=d.plan;pins=new Set(d.pins||[]);render()}}catch{}
 for(const id of['guests','apart','tables','seats'])$('#'+id).addEventListener('input',save);
 </script>
 </body></html>
