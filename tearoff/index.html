@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- seo:start -->
-<title>Tearoff — Free Photo Calendar Maker, Printable A4 (No Sign-up)</title>
-<meta name="description" content="Tearoff makes printable A4 calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
+<title>Tearoff — Free Photo Calendar Maker, Printable A4 &amp; Letter (No Sign-up)</title>
+<meta name="description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
 <link rel="canonical" href="https://shirley-claw.github.io/tearoff/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shirley Claw">
-<meta property="og:title" content="Tearoff — Free Photo Calendar Maker, Printable A4 (No Sign-up)">
-<meta property="og:description" content="Tearoff makes printable A4 calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
+<meta property="og:title" content="Tearoff — Free Photo Calendar Maker, Printable A4 &amp; Letter (No Sign-up)">
+<meta property="og:description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
 <meta property="og:url" content="https://shirley-claw.github.io/tearoff/">
 <meta property="og:image" content="https://shirley-claw.github.io/tearoff/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="keywords" content="printable calendar, A4 calendar, calendar maker, printable monthly calendar, year calendar printable, photo calendar maker, desk calendar printable, tear-off calendar, weekly planner printable">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tearoff", "url": "https://shirley-claw.github.io/tearoff/", "description": "Tearoff makes printable A4 calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
+<meta name="keywords" content="printable calendar, A4 calendar, US letter calendar printable, calendar maker, printable monthly calendar, year calendar printable, photo calendar maker, desk calendar printable, tear-off calendar, weekly planner printable">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tearoff", "url": "https://shirley-claw.github.io/tearoff/", "description": "Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shirley Claw", "item": "https://shirley-claw.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tearoff", "item": "https://shirley-claw.github.io/tearoff/"}]}</script>
 <!-- seo:end -->
 
@@ -66,6 +66,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 #out{display:flex;flex-direction:column;gap:26px;align-items:center}
 .page{width:100%;max-width:620px;aspect-ratio:210/297;background:#fff;box-shadow:0 1px 2px #0002,0 14px 40px -12px #4a35204d;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .page.land{aspect-ratio:297/210;max-width:880px}
+.page.us{aspect-ratio:8.5/11}.page.us.land{aspect-ratio:11/8.5}
 .page.duo{display:grid;grid-template-rows:1fr 1fr}
 .page.four{display:grid;grid-template:1fr 1fr/1fr 1fr}
 .page.duo>.sheet+.sheet,.page.four>.sheet:nth-child(n+3){border-top:1px dashed #0003}
@@ -75,7 +76,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .sheet{--paper:#fff;--ink:#222;--mut:#888;--acc:#d84315;--line:#ccc;--we:var(--acc);--fh:Inter,sans-serif;--fb:Inter,sans-serif;--fn:var(--fh);--hw:800;
   --gridbg:var(--line);--gap:1px;--cell:var(--paper);--hdcell:var(--paper);--rad:0px;--webg:var(--cell);--hol:color-mix(in srgb,var(--acc) 12%,var(--cell));--off:.25;
   flex:1;min-height:0;min-width:0;position:relative;container-type:inline-size;background:var(--paper);color:var(--ink);font-family:var(--fb);font-variant-numeric:lining-nums;overflow:hidden;display:flex;flex-direction:column}
-.in{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:6cqw;position:relative}
+.in{zoom:var(--fit,1);flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:6cqw;position:relative}
 .hdr{display:flex;align-items:baseline;gap:2.5cqw;margin:0 0 2.6cqw;font-family:var(--fh);font-weight:var(--hw)}
 .hdr .mn{font-size:var(--hs,8.5cqw);line-height:.95;letter-spacing:var(--hls,-.02em);text-transform:var(--htt,none);font-style:var(--hst,normal)}
 .hdr .yr{margin-left:auto;font-size:var(--ys,3.6cqw);color:var(--acc);font-family:var(--fn);font-weight:700}
@@ -198,7 +199,7 @@ body.bare .side,body.bare .bar{display:none}body.bare .app{display:block}body.ba
 @media print{
   @page{size:A4 portrait;margin:0}
   html,body{background:#fff}.side,.bar,.noprint,.ph .phx span{display:none!important}.app{display:block}.view{padding:0}
-  #out{gap:0;display:block}.page,.page.land{box-shadow:none;max-width:none;width:100%;height:100vh;aspect-ratio:auto;margin:0;break-after:page;page-break-after:always;break-inside:avoid}
+  #out{gap:0;display:block}.page,.page.land,.page.us,.page.us.land{box-shadow:none;max-width:none;width:100%;height:100vh;aspect-ratio:auto;margin:0;break-after:page;page-break-after:always;break-inside:avoid}
   html,body,.app,.view,#out{width:100%;margin:0;padding:0}.page:last-child{break-after:auto}
   .t-retro .hdr .mn,.t-retro .poster .ttl{background:none;color:#ff4fd8}
   .page.duo>.sheet+.sheet,.page.four>.sheet{border-color:#0002}
@@ -208,9 +209,11 @@ body.bare .side,body.bare .bar{display:none}body.bare .app{display:block}body.ba
 <div class="app">
 <aside class="side">
   <div class="brand"><svg viewBox="0 0 34 34"><rect x="3" y="6" width="28" height="25" rx="4" fill="#c2410c"/><rect x="3" y="12" width="28" height="19" rx="2" fill="#fffdf9"/><path d="M10 3v6M24 3v6" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round"/><text x="17" y="27.5" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="13" fill="#2a2420">17</text></svg><h1>Tear<span>off</span></h1></div>
-  <p class="sub">Photo calendars, desk flips, tear-off pads. Print on A4 at home. Free, no sign-up, your photos never leave the browser.</p>
+  <p class="sub">Photo calendars, desk flips, tear-off pads. Print on A4 or US Letter at home. Free, no sign-up, your photos never leave the browser.</p>
 
-  <div class="sec paper-sec"><h2>Paper · A4</h2><div class="paper">
+  <div class="sec paper-sec"><h2>Paper</h2><div class="paper">
+    <label class="opt"><input type="radio" name="size" value="A4" data-k="size">A4</label>
+    <label class="opt"><input type="radio" name="size" value="letter" data-k="size">US Letter</label>
     <label class="opt"><input type="radio" name="orient" value="portrait" data-k="orient"><svg viewBox="0 0 17 22"><rect class="o" x="1" y="1" width="15" height="20" rx="1"/></svg>Portrait</label>
     <label class="opt"><input type="radio" name="orient" value="landscape" data-k="orient"><svg viewBox="0 0 22 17"><rect class="o" x="1" y="1" width="20" height="15" rx="1"/></svg>Landscape</label></div>
     <label class="chk"><input type="checkbox" data-k="wbg"> White background <span class="hint">· no solid colour fills, saves ink</span></label>
@@ -273,7 +276,7 @@ const nav=(navigator.language||'en').slice(0,2);
 $('lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 const now=new Date();
 const old=JSON.parse(localStorage.getItem('tearoff')||'{}');
-const S=Object.assign({from:`${now.getFullYear()+(now.getMonth()>=10?1:0)}-${now.getMonth()>=10?'01':String(now.getMonth()+1).padStart(2,'0')}`,count:12,format:'wall',theme:'paper',orient:'portrait',
+const S=Object.assign({from:`${now.getFullYear()+(now.getMonth()>=10?1:0)}-${now.getMonth()>=10?'01':String(now.getMonth()+1).padStart(2,'0')}`,count:12,format:'wall',theme:'paper',orient:'portrait',size:/-(US|CA|MX|PH)\b/.test(navigator.language)?'letter':'A4',
   wstart:/US|CA|BR|JP/.test(navigator.language)?'0':'1',lang:LANGS.some(l=>l[0]===nav)?nav:'en',wknum:false,notes:true,spill:true,holes:true,wbg:false,caps:false,phsize:52,ev:''},
   old.layout?{from:old.from,count:old.count,format:old.layout==='year'?'year':'month',orient:old.orient,wstart:old.wstart,lang:old.lang,wknum:old.wknum,notes:old.notes,spill:old.spill,ev:old.ev}:{},
   JSON.parse(localStorage.getItem('tearoff2')||'{}'),
@@ -315,9 +318,9 @@ const nMonths=()=>Math.max(1,Math.min(24,+S.count||12));
 const nSlots=()=>S.format==='poster'?Math.ceil(nMonths()/12):fmt()[4]?nMonths():0;
 
 function draw(){
-  const lang=S.lang,ws=+S.wstart,F=S.format,land=S.orient==='landscape'&&F!=='daily';
+  const lang=S.lang,ws=+S.wstart,F=S.format,land=S.orient==='landscape'&&F!=='daily',us=S.size==='letter';
   let st=$('pgsz');if(!st){st=document.createElement('style');st.id='pgsz';document.head.append(st)}
-  st.textContent=`@media print{@page{size:A4 ${land?'landscape':'portrait'};margin:0}}`;
+  st.textContent=`@media print{@page{size:${us?'letter':'A4'} ${land?'landscape':'portrait'};margin:0}}`;
   const [fy,fm]=(S.from||`${now.getFullYear()}-01`).split('-').map(Number);
   const n=nMonths(),ev=parseEv(S.ev),T='t-'+S.theme;
   const mName=new Intl.DateTimeFormat(lang,{month:'long'}),dShort=new Intl.DateTimeFormat(lang,{weekday:'short'}),dLong=new Intl.DateTimeFormat(lang,{weekday:'long'}),dNarrow=new Intl.DateTimeFormat(lang,{weekday:'narrow'}),dMon=new Intl.DateTimeFormat(lang,{day:'numeric',month:'short'});
@@ -341,7 +344,7 @@ function draw(){
     rows.map(r=>r?`<tr>${S.wknum?`<td class="wkn">${wk(r)}</td>`:''}${r.map(d=>{if(d.getMonth()!==m.getMonth())return'<td></td>';const e=ev(d);return`<td class="${we(d)?'we ':''}${e.length?'hol':''}"${e.length?` title="${esc(e.join(', '))}"`:''}>${d.getDate()}</td>`}).join('')}</tr>`:'<tr><td>&nbsp;</td></tr>').join('')+'</table></div>'};
   const miniDay=d=>{const m=new Date(d.getFullYear(),d.getMonth(),1),rows=weeksOf(m);return `<div class="mini"><table><tr>${wdays.map(w=>`<th>${esc(dNarrow.format(w))}</th>`).join('')}</tr>`+rows.map(r=>`<tr>${r.map(x=>x.getMonth()!==m.getMonth()?'<td></td>':`<td class="${we(x)?'we ':''}${+x===+d?'cur':''}">${x.getDate()}</td>`).join('')}</tr>`).join('')+'</table></div>'};
   const notes=S.notes?'<div class="notes"></div>':'';
-  const page=(inner,cls='')=>`<div class="page${land?' land':''} ${cls}">${inner}</div>`;
+  const page=(inner,cls='')=>`<div class="page${land?' land':''}${us?' us':''} ${cls}">${inner}</div>`;
   let pages=[];
   if(F==='wall')pages=months.map((m,i)=>page(sheet('wall',m,photo(i,m)+`<div class="col">${hdr(m)}${grid(m)}${notes}</div>`)));
   else if(F==='month')pages=months.map(m=>page(sheet('plan',m,hdr(m)+grid(m)+notes)));
@@ -359,9 +362,14 @@ function draw(){
       cards.push(`<div class="sheet ${T}${W} day${we(d)?' we':''}${e.length?' hol':''}" style="--h:${hue(d)}">${S.holes?'<div class="holes"><i></i><i></i></div>':''}<div class="in"><div class="band">${esc(cap(mName.format(d)))}<small>${d.getFullYear()}</small></div><div class="num">${d.getDate()}</div><div class="wd">${esc(cap(dLong.format(d)))}</div><div class="evs">${e.map(x=>`<b>${esc(x)}</b>`).join('')}</div>${S.notes?'<div class="lines"></div>':''}${miniDay(d)}<div class="ft"><span>${S.wknum?'W'+isoWeek(d):''}</span><span>${doy} / ${len}</span></div></div></div>`)}
     for(let i=0;i<cards.length;i+=4)pages.push(page(cards.slice(i,i+4).join('')+'<div class="sheet"></div>'.repeat(Math.max(0,4-cards.slice(i,i+4).length)),'four'))}
   $('out').innerHTML=pages.join('');
-  $('fname').textContent=fmt()[1];$('pcount').textContent=`· ${pages.length} A4 page${pages.length>1?'s':''}${F==='flip'?' · cut along the dashes':F==='daily'?' · cut into 4 cards':''}`;
-  bindPhotos();renderSlots();
+  $('fname').textContent=fmt()[1];$('pcount').textContent=`· ${pages.length} ${us?'Letter':'A4'} page${pages.length>1?'s':''}${F==='flip'?' · cut along the dashes':F==='daily'?' · cut into 4 cards':''}`;
+  fit();bindPhotos();renderSlots();
 }
+/* shrink text-heavy formats until every sheet fits its paper (same scale on all pages) */
+function fit(){const o=$('out');o.style.removeProperty('--fit');if(!/year|poster|week|daily/.test(S.format))return;
+  const ins=[...o.querySelectorAll('.sheet>.in')];
+  const over=()=>ins.some(e=>e.scrollHeight>e.clientHeight+2||[...e.querySelectorAll('.year,.rows,.rows .dn,.evs')].some(x=>x.scrollHeight>x.clientHeight+2||x.matches('.dn')&&x.offsetHeight>x.parentNode.clientHeight+2));
+  for(let f=1;f>.5&&over();f-=.04)o.style.setProperty('--fit',(f-.04).toFixed(2))}
 function bindPhotos(){document.querySelectorAll('#out .ph[data-slot]').forEach(el=>{const i=+el.dataset.slot;dropOn(el,i);
   const x=el.querySelector('.phx');if(x)x.onclick=()=>pick(i);
   const img=el.querySelector('img');if(!img)return;
@@ -382,6 +390,6 @@ function renderSlots(){const n=nSlots(),[fy,fm]=S.from.split('-').map(Number);
   cb.querySelectorAll('[data-cap]').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.cap;P[i].cap=inp.value;savePh(i);draw()});
 }
 loadPh().catch(()=>{}).finally(draw);
-document.fonts&&document.fonts.ready.then(()=>{});
+document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 </script>
 </body></html>
