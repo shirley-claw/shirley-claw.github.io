@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- seo:start -->
 <title>Elbowroom — Free Seating Chart Maker (No Sign-up)</title>
-<meta name="description" content="Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, set table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.">
+<meta name="description" content="Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, mix table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.">
 <link rel="canonical" href="https://shirley-claw.github.io/elbowroom/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shirley Claw">
 <meta property="og:title" content="Elbowroom — Free Seating Chart Maker (No Sign-up)">
-<meta property="og:description" content="Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, set table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.">
+<meta property="og:description" content="Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, mix table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.">
 <meta property="og:url" content="https://shirley-claw.github.io/elbowroom/">
 <meta property="og:image" content="https://shirley-claw.github.io/elbowroom/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="seating chart maker, wedding seating chart, table planner, seating plan generator, party seating">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elbowroom", "url": "https://shirley-claw.github.io/elbowroom/", "description": "Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, set table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elbowroom", "url": "https://shirley-claw.github.io/elbowroom/", "description": "Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, mix table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shirley Claw", "item": "https://shirley-claw.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Elbowroom", "item": "https://shirley-claw.github.io/elbowroom/"}]}</script>
 <!-- seo:end -->
 
@@ -63,8 +63,9 @@ button.ghost{background:#fff;color:var(--fg);border:1px solid var(--line)}
     <textarea id="apart" style="min-height:70px" placeholder="Uncle Frank / Gina"></textarea>
   </div>
   <div class="card row">
-    <label style="margin:0">Tables</label><input id="tables" type="number" min="1" value="4">
-    <label style="margin:0">Seats each</label><input id="seats" type="number" min="1" value="8">
+    <label style="margin:0">Tables</label><input id="tables" type="number" min="1" value="4" style="width:58px">
+    <label style="margin:0">Seats each</label><input id="seats" type="text" value="8" style="width:90px">
+    <span class="hint">different sizes? <b>8, 8, 10</b> or <b>3x8, 2x10</b></span>
   </div>
   <div class="row"><button id="go">Seat them</button><button class="ghost" id="print">Print</button><button class="ghost" id="copy">Copy text</button></div>
   <p class="err" id="err"></p>
@@ -97,22 +98,38 @@ function read(){
     for(const n of p)if(!who.has(key(n)))throw `"${n}" in keep-apart isn't a guest`;
     apart.push(p.map(key));
   }
-  const T=Math.max(1,+$('#tables').value|0), S=Math.max(1,+$('#seats').value|0);
+  const sizes=readSizes(), T=sizes.length, room=sizes.reduce((a,b)=>a+b,0), S=Math.max(...sizes);
   const total=groups.reduce((a,g)=>a+g.length,0);
   if(!total)throw 'Add some guests first';
-  if(total>T*S)throw `${total} guests but only ${T*S} seats`;
+  if(total>room)throw `${total} guests but only ${room} seats`;
   const big=groups.find(g=>g.length>S);
   if(big)throw `"${big.join(', ')}" is bigger than a table`;
-  return {groups,apart,T,S,who};
+  return {groups,apart,T,sizes,who};
+}
+
+// "8" = every table; "8, 8, 10" or "3x8, 2x10" = one entry per table.
+function readSizes(){
+  const parts=$('#seats').value.replace(/\s*[x×*]\s*/gi,'x').split(/[\s,;]+/).filter(Boolean), list=[];
+  for(const q of parts){
+    const m=q.match(/^(?:(\d+)\s*[x×*]\s*)?(\d+)$/i);
+    if(!m||!+m[2])throw `Couldn't read "${q}" as a table size`;
+    const n=m[1]?+m[1]:1;
+    if(n>500||list.length+n>500)throw 'That is a lot of tables';
+    for(let k=0;k<n;k++)list.push(+m[2]);
+  }
+  if(!list.length)throw 'Type how many seats each table has';
+  if(list.length>1||/[x×*]/i.test($('#seats').value)){$('#tables').value=list.length;return list}
+  return Array(Math.min(500,Math.max(1,+$('#tables').value|0))).fill(list[0]);
 }
 
 // Score: overflow and keep-apart clashes are heavy; uneven tables are light.
-function cost(a,{groups,apart,T,S,who}){
+function cost(a,{groups,apart,T,sizes,who}){
   const load=Array(T).fill(0);groups.forEach((g,i)=>load[a[i]]+=g.length);
-  let c=0;for(const l of load)if(l>S)c+=1000*(l-S);
+  let c=0;load.forEach((l,t)=>{if(l>sizes[t])c+=1000*(l-sizes[t])});
   for(const[x,y]of apart)if(a[who.get(x)]===a[who.get(y)])c+=100;
-  const avg=groups.reduce((s,g)=>s+g.length,0)/T;
-  for(const l of load)c+=(l-avg)*(l-avg)*.1;
+  // bigger tables get proportionally more guests
+  const fill=groups.reduce((s,g)=>s+g.length,0)/sizes.reduce((a,b)=>a+b,0);
+  load.forEach((l,t)=>{const d=l-fill*sizes[t];c+=d*d*.1});
   return c;
 }
 
@@ -122,7 +139,7 @@ function solve(m){
   // largest groups first, into the emptiest table
   const load=Array(m.T).fill(0);
   [...m.groups.keys()].sort((x,y)=>m.groups[y].length-m.groups[x].length).forEach(i=>{
-    let t=load.indexOf(Math.min(...load));a[i]=t;load[t]+=m.groups[i].length});
+    const free=m.sizes.map((z,k)=>z-load[k]),t=free.indexOf(Math.max(...free));a[i]=t;load[t]+=m.groups[i].length});
   let c=cost(a,m),best=a.slice(),bc=c;
   for(let it=0,temp=50;it<40000&&bc>0.5;it++,temp*=.9997){
     const b=a.slice(),i=Math.random()*n|0;
@@ -145,12 +162,14 @@ function clashes(tables,apart){
 
 function render(){
   if(!plan){$('#out').innerHTML='';$('#stat').textContent='';return}
-  const {tables,S,apart}=plan, bad=clashes(tables,apart);
+  const {tables,apart}=plan, sizes=plan.sizes||tables.map(()=>plan.S), bad=clashes(tables,apart);
+  const over=tables.reduce((a,t,i)=>a+Math.max(0,t.length-sizes[i]),0);
   $('#stat').innerHTML=`${tables.flat().length} guests at ${tables.length} tables · `+
-    (bad.size?`<b class="bad">${bad.size} people sit next to someone they shouldn't</b>`:'<b class="ok">no clashes</b>');
-  $('#out').innerHTML=tables.map((t,ti)=>`<div class="t"><h3>Table ${ti+1}<small>${t.length}/${S}</small></h3><ol>`+
+    (bad.size?`<b class="bad">${bad.size} people share a table with someone they shouldn't</b>`:'<b class="ok">no clashes</b>')+
+    (over?` · <b class="bad">${over} too many at a table (groups don't fit the table sizes)</b>`:'');
+  $('#out').innerHTML=tables.map((t,ti)=>`<div class="t"><h3>Table ${ti+1}<small>${t.length}/${sizes[ti]}</small></h3><ol>`+
     t.map((n,si)=>`<li data-t="${ti}" data-s="${si}" class="${bad.has(key(n))?'warn':''}${sel&&sel[0]===ti&&sel[1]===si?' sel':''}">${esc(n)}</li>`).join('')+
-    Array(Math.max(0,S-t.length)).fill(0).map((_,k)=>`<li data-t="${ti}" data-s="${t.length+k}" class="empty${sel&&sel[0]===ti&&sel[1]===t.length+k?' sel':''}">empty</li>`).join('')+
+    Array(Math.max(0,sizes[ti]-t.length)).fill(0).map((_,k)=>`<li data-t="${ti}" data-s="${t.length+k}" class="empty${sel&&sel[0]===ti&&sel[1]===t.length+k?' sel':''}">empty</li>`).join('')+
     '</ol></div>').join('');
 }
 
@@ -168,7 +187,7 @@ $('#out').addEventListener('click',e=>{
 
 $('#go').onclick=()=>{
   $('#err').textContent='';
-  try{const m=read();plan={tables:solve(m),S:m.S,apart:m.apart};sel=null;render();save()}
+  try{const m=read();plan={tables:solve(m),sizes:m.sizes,apart:m.apart};sel=null;render();save()}
   catch(e){$('#err').textContent=typeof e==='string'?e:'Something broke: '+e.message}
 };
 $('#print').onclick=()=>print();
