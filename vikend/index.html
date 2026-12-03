@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ještě X hodin dělat blbce… a bude víkend!</title>
+<!-- seo:start -->
+<title>Ještě X hodin dělat blbce… a bude víkend! — živé odpočítávání</title>
+<meta name="description" content="Kolik pracovních hodin zbývá do víkendu? Mr. Bean to odpočítává živě na hodiny, minuty a sekundy, počítá jen pracovní dobu po–pá 9–17. Ještě X hodin dělat blbce… a bude VÍKEND!">
+<link rel="canonical" href="https://shirley-claw.github.io/vikend/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shirley Claw">
+<meta property="og:title" content="Ještě X hodin dělat blbce… a bude víkend! — živé odpočítávání">
+<meta property="og:description" content="Kolik pracovních hodin zbývá do víkendu? Mr. Bean to odpočítává živě na hodiny, minuty a sekundy, počítá jen pracovní dobu po–pá 9–17. Ještě X hodin dělat blbce… a bude VÍKEND!">
+<meta property="og:url" content="https://shirley-claw.github.io/vikend/">
+<meta property="og:image" content="https://shirley-claw.github.io/vikend/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="kolik hodin do víkendu, odpočet do víkendu, ještě 8 hodin dělat blbce, pracovní hodiny do pátku, víkend countdown">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ještě X hodin dělat blbce", "url": "https://shirley-claw.github.io/vikend/", "description": "Kolik pracovních hodin zbývá do víkendu? Mr. Bean to odpočítává živě na hodiny, minuty a sekundy, počítá jen pracovní dobu po–pá 9–17. Ještě X hodin dělat blbce… a bude VÍKEND!", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-12-03", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shirley Claw", "item": "https://shirley-claw.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ještě X hodin dělat blbce", "item": "https://shirley-claw.github.io/vikend/"}]}</script>
+<!-- seo:end -->
+<style>
+  html,body{margin:0;min-height:100%;background:#1d2420;color:#f7a637}
+  body{display:flex;justify-content:center;font-family:"Arial Black","Arial Rounded MT Bold","DejaVu Sans",system-ui,sans-serif;font-weight:900}
+  main{width:min(100vw,560px);padding:18px 0 26px;text-align:center}
+  .t{margin:0 12px;line-height:1.05;letter-spacing:.5px;-webkit-text-stroke:6px #2a1402;paint-order:stroke fill;text-shadow:0 4px 0 #2a1402,0 8px 16px rgba(0,0,0,.7)}
+  .big{font-size:clamp(34px,10.5vw,58px)}
+  .mid{font-size:clamp(22px,6.4vw,36px);margin-top:4px;font-variant-numeric:tabular-nums}
+  .num{font-variant-numeric:tabular-nums}
+  img{display:block;width:100%;margin:14px 0;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+  .vk{font-size:clamp(46px,14vw,80px)}
+  .note{font:600 14px/1.4 system-ui,sans-serif;color:#9aa59d;margin:18px 12px 0;-webkit-text-stroke:0;text-shadow:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="t big" id="l1">Ještě <span class="num" id="h">…</span></div>
+  <div class="t mid" id="l2"></div>
+  <div class="t big" id="l3">dělat blbce…</div>
+  <img src="bean.jpg" alt="Mr. Bean se šibalsky usmívá" width="708" height="360">
+  <div class="t big" id="l4">…a bude</div>
+  <div class="t vk">VÍKEND!</div>
+  <p class="note" id="note" hidden></p>
+</main>
+<script>
+  // working hours Mon–Fri 9:00–17:00 in the visitor's local time
+  const START = 9, END = 17;
+  const plural = (n, one, few, many) => n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+  function workLeft(now) {
+    let ms = 0;
+    const d = new Date(now); d.setHours(0, 0, 0, 0);
+    const dow = (d.getDay() + 6) % 7;            // Mon=0 … Sun=6
+    if (dow > 4) return 0;
+    for (let i = dow; i <= 4; i++) {
+      const s = new Date(d); s.setDate(d.getDate() + i - dow); s.setHours(START);
+      const e = new Date(s); e.setHours(END);
+      ms += Math.max(0, e - Math.max(s, now));
+    }
+    return ms;
+  }
+  const $ = id => document.getElementById(id);
+  function tick() {
+    const now = Date.now(), left = workLeft(now), t = Math.ceil(left / 1000);
+    const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    const hour = new Date(now).getHours(), dow = (new Date(now).getDay() + 6) % 7;
+    if (t <= 0) {
+      $('l1').textContent = 'Žádné blbce,'; $('l2').textContent = ''; $('l3').textContent = 'už se nedělá…'; $('l4').textContent = '…protože je';
+      $('note').hidden = true;
+      document.title = 'Je VÍKEND!';
+    } else {
+      $('l1').innerHTML = `Ještě <span class="num">${h}</span> ${plural(h, 'hodinu', 'hodiny', 'hodin')}`;
+      $('l2').textContent = `${String(m).padStart(2, '0')} ${plural(m, 'minutu', 'minuty', 'minut')} ${String(s).padStart(2, '0')} ${plural(s, 'sekundu', 'sekundy', 'sekund')}`;
+      $('l3').textContent = 'dělat blbce…'; $('l4').textContent = '…a bude';
+      const off = hour < START || hour >= END;
+      $('note').hidden = !off;
+      $('note').textContent = off ? 'Teď je padla, odpočet stojí. Rozjede se zase v 9:00.' : '';
+      document.title = `Ještě ${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} dělat blbce…`;
+    }
+  }
+  tick();
+  setInterval(tick, 250);
+</script>
+</body>
+</html>

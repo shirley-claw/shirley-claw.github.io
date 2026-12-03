@@ -1,127 +1,146 @@
 {
-  "site": {
-    "url": "https://shirley-claw.github.io",
-    "name": "Shirley Claw",
-    "tagline": "Tiny web tools, toys and odd experiments.",
-    "description": "Free little web apps by Shirley Claw: useful tools, fun toys and random experiments that run right in your browser. No sign-up, no install."
+ "site": {
+  "url": "https://shirley-claw.github.io",
+  "name": "Shirley Claw",
+  "tagline": "Tiny web tools, toys and odd experiments.",
+  "description": "Free little web apps by Shirley Claw: useful tools, fun toys and random experiments that run right in your browser. No sign-up, no install."
+ },
+ "sections": [
+  {
+   "id": "useful",
+   "title": "Useful",
+   "blurb": "Tools that actually do a job."
   },
-  "sections": [
-    {
-      "id": "useful",
-      "title": "Useful",
-      "blurb": "Tools that actually do a job."
-    },
-    {
-      "id": "fun",
-      "title": "Fun",
-      "blurb": "Toys and games for wasting time well."
-    },
-    {
-      "id": "random",
-      "title": "Random",
-      "blurb": "Experiments that defy categorization."
-    }
-  ],
-  "apps": [
-    {
-      "slug": "plonk",
-      "section": "useful",
-      "title": "Plonk",
-      "seoTitle": "Plonk — Free Online Floor Planner (No Sign-up)",
-      "tagline": "Draw a room, plonk in furniture, see if the sofa fits.",
-      "description": "Plonk is the quickest way to throw a floor plan together: type room sizes, drop in beds, sofas and kitchen units, export PNG or SVG. Free, in your browser, no sign-up, no fuss.",
-      "keywords": [
-        "floor planner",
-        "room planner",
-        "furniture layout",
-        "floor plan maker",
-        "apartment planner"
-      ],
-      "category": "DesignApplication",
-      "color": "#ffd84d",
-      "added": "2026-11-09",
-      "badge": false
-    },
-    {
-      "slug": "elfless",
-      "section": "useful",
-      "title": "Elfless",
-      "seoTitle": "Elfless — Free Secret Santa Name Draw (No Sign-up, No Emails)",
-      "tagline": "Type names, press Draw, send everyone their own secret link.",
-      "description": "Elfless draws Secret Santa names in your browser: type everyone in, keep couples from drawing each other, add a budget or date, then send each person a private link that reveals only their match. Free, no accounts, no emails, nothing stored online.",
-      "keywords": [
-        "secret santa generator",
-        "secret santa no sign up",
-        "secret santa name draw",
-        "gift exchange draw",
-        "secret santa without email"
-      ],
-      "category": "UtilitiesApplication",
-      "color": "#c62828",
-      "added": "2026-11-10",
-      "badge": false
-    },
-    {
-      "slug": "elbowroom",
-      "section": "useful",
-      "title": "Elbowroom",
-      "seoTitle": "Elbowroom — Free Seating Chart Maker (No Sign-up)",
-      "tagline": "Type your guests, keep feuding uncles apart, get a seating chart.",
-      "description": "Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, mix table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.",
-      "keywords": [
-        "seating chart maker",
-        "wedding seating chart",
-        "table planner",
-        "seating plan generator",
-        "party seating"
-      ],
-      "category": "UtilitiesApplication",
-      "color": "#6a1b9a",
-      "added": "2026-11-10",
-      "badge": false
-    },
-    {
-      "slug": "tearoff",
-      "section": "useful",
-      "title": "Tearoff",
-      "seoTitle": "Tearoff — Free Photo Calendar Maker, Printable A4 & Letter (No Sign-up)",
-      "tagline": "Photo wall, desk flip & tear-off calendars to print on A4 or US Letter.",
-      "description": "Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.",
-      "keywords": [
-        "printable calendar",
-        "A4 calendar",
-        "US letter calendar printable",
-        "calendar maker",
-        "printable monthly calendar",
-        "year calendar printable",
-        "photo calendar maker",
-        "desk calendar printable",
-        "tear-off calendar",
-        "weekly planner printable"
-      ],
-      "category": "UtilitiesApplication",
-      "color": "#d84315",
-      "added": "2026-11-10",
-      "badge": false
-    },
-    {
-      "slug": "zadarmo",
-      "section": "useful",
-      "title": "Zadarmo vlakom",
-      "seoTitle": "Zadarmo vlakom — kde ešte je bezplatný študentský lístok ZSSK",
-      "tagline": "Free student train ticket sold out? Find which parts of the trip are still 0 €.",
-      "description": "Bezplatné lístky ZSSK pre študentov vypredané? Zadarmo vlakom prejde tvoj vlak úsek po úseku a ukáže, kde ešte je lístok za 0 €, aby si zaplatil len zvyšok. Zadarmo, bez prihlásenia, beží priamo na predaj.zssk.sk.",
-      "keywords": [
-        "bezplatný lístok zssk",
-        "zssk študent zadarmo",
-        "vypredané bezplatné lístky",
-        "vlak zadarmo študenti",
-        "zssk 100% zľava"
-      ],
-      "category": "TravelApplication",
-      "color": "#1a9c4a",
-      "added": "2026-11-15",
-      "badge": false
-    }
-  ]
+  {
+   "id": "fun",
+   "title": "Fun",
+   "blurb": "Toys and games for wasting time well."
+  },
+  {
+   "id": "random",
+   "title": "Random",
+   "blurb": "Experiments that defy categorization."
+  }
+ ],
+ "apps": [
+  {
+   "slug": "plonk",
+   "section": "useful",
+   "title": "Plonk",
+   "seoTitle": "Plonk — Free Online Floor Planner (No Sign-up)",
+   "tagline": "Draw a room, plonk in furniture, see if the sofa fits.",
+   "description": "Plonk is the quickest way to throw a floor plan together: type room sizes, drop in beds, sofas and kitchen units, export PNG or SVG. Free, in your browser, no sign-up, no fuss.",
+   "keywords": [
+    "floor planner",
+    "room planner",
+    "furniture layout",
+    "floor plan maker",
+    "apartment planner"
+   ],
+   "category": "DesignApplication",
+   "color": "#ffd84d",
+   "added": "2026-11-09",
+   "badge": false
+  },
+  {
+   "slug": "elfless",
+   "section": "useful",
+   "title": "Elfless",
+   "seoTitle": "Elfless — Free Secret Santa Name Draw (No Sign-up, No Emails)",
+   "tagline": "Type names, press Draw, send everyone their own secret link.",
+   "description": "Elfless draws Secret Santa names in your browser: type everyone in, keep couples from drawing each other, add a budget or date, then send each person a private link that reveals only their match. Free, no accounts, no emails, nothing stored online.",
+   "keywords": [
+    "secret santa generator",
+    "secret santa no sign up",
+    "secret santa name draw",
+    "gift exchange draw",
+    "secret santa without email"
+   ],
+   "category": "UtilitiesApplication",
+   "color": "#c62828",
+   "added": "2026-11-10",
+   "badge": false
+  },
+  {
+   "slug": "elbowroom",
+   "section": "useful",
+   "title": "Elbowroom",
+   "seoTitle": "Elbowroom — Free Seating Chart Maker (No Sign-up)",
+   "tagline": "Type your guests, keep feuding uncles apart, get a seating chart.",
+   "description": "Elbowroom makes a wedding or party seating chart in seconds: list guests, keep couples and families together, keep rivals apart, mix table sizes, then swap seats by clicking and print. Free, in your browser, no sign-up.",
+   "keywords": [
+    "seating chart maker",
+    "wedding seating chart",
+    "table planner",
+    "seating plan generator",
+    "party seating"
+   ],
+   "category": "UtilitiesApplication",
+   "color": "#6a1b9a",
+   "added": "2026-11-10",
+   "badge": false
+  },
+  {
+   "slug": "tearoff",
+   "section": "useful",
+   "title": "Tearoff",
+   "seoTitle": "Tearoff — Free Photo Calendar Maker, Printable A4 & Letter (No Sign-up)",
+   "tagline": "Photo wall, desk flip & tear-off calendars to print on A4 or US Letter.",
+   "description": "Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.",
+   "keywords": [
+    "printable calendar",
+    "A4 calendar",
+    "US letter calendar printable",
+    "calendar maker",
+    "printable monthly calendar",
+    "year calendar printable",
+    "photo calendar maker",
+    "desk calendar printable",
+    "tear-off calendar",
+    "weekly planner printable"
+   ],
+   "category": "UtilitiesApplication",
+   "color": "#d84315",
+   "added": "2026-11-10",
+   "badge": false
+  },
+  {
+   "slug": "zadarmo",
+   "section": "useful",
+   "title": "Zadarmo vlakom",
+   "seoTitle": "Zadarmo vlakom — kde ešte je bezplatný študentský lístok ZSSK",
+   "tagline": "Free student train ticket sold out? Find which parts of the trip are still 0 €.",
+   "description": "Bezplatné lístky ZSSK pre študentov vypredané? Zadarmo vlakom prejde tvoj vlak úsek po úseku a ukáže, kde ešte je lístok za 0 €, aby si zaplatil len zvyšok. Zadarmo, bez prihlásenia, beží priamo na predaj.zssk.sk.",
+   "keywords": [
+    "bezplatný lístok zssk",
+    "zssk študent zadarmo",
+    "vypredané bezplatné lístky",
+    "vlak zadarmo študenti",
+    "zssk 100% zľava"
+   ],
+   "category": "TravelApplication",
+   "color": "#1a9c4a",
+   "added": "2026-11-15",
+   "badge": false
+  },
+  {
+   "slug": "vikend",
+   "section": "fun",
+   "title": "Ještě X hodin dělat blbce",
+   "seoTitle": "Ještě X hodin dělat blbce… a bude víkend! — živé odpočítávání",
+   "tagline": "Mr. Bean counts down the working hours left until the weekend.",
+   "description": "Kolik pracovních hodin zbývá do víkendu? Mr. Bean to odpočítává živě na hodiny, minuty a sekundy, počítá jen pracovní dobu po–pá 9–17. Ještě X hodin dělat blbce… a bude VÍKEND!",
+   "keywords": [
+    "kolik hodin do víkendu",
+    "odpočet do víkendu",
+    "ještě 8 hodin dělat blbce",
+    "pracovní hodiny do pátku",
+    "víkend countdown"
+   ],
+   "category": "EntertainmentApplication",
+   "color": "#f7a637",
+   "added": "2026-12-03",
+   "badge": false
+  }
+ ]
 }
