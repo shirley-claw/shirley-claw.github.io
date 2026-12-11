@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- seo:start -->
 <title>Tearoff — Free Photo Calendar Maker, Printable A4 &amp; Letter (No Sign-up)</title>
-<meta name="description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
+<meta name="description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, hourly day or week schedules in 15, 30 or 60-minute slots, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, your birthdays written into the days. Free, in your browser; photos never leave your device.">
 <link rel="canonical" href="https://shirley-claw.github.io/tearoff/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shirley Claw">
 <meta property="og:title" content="Tearoff — Free Photo Calendar Maker, Printable A4 &amp; Letter (No Sign-up)">
-<meta property="og:description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.">
+<meta property="og:description" content="Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, hourly day or week schedules in 15, 30 or 60-minute slots, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, your birthdays written into the days. Free, in your browser; photos never leave your device.">
 <meta property="og:url" content="https://shirley-claw.github.io/tearoff/">
 <meta property="og:image" content="https://shirley-claw.github.io/tearoff/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="keywords" content="printable calendar, A4 calendar, US letter calendar printable, calendar maker, printable monthly calendar, year calendar printable, photo calendar maker, desk calendar printable, tear-off calendar, weekly planner printable">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tearoff", "url": "https://shirley-claw.github.io/tearoff/", "description": "Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, Monday or Sunday start, your birthdays written into the days. Free, in your browser; photos never leave your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
+<meta name="keywords" content="printable calendar, A4 calendar, US letter calendar printable, calendar maker, printable monthly calendar, year calendar printable, photo calendar maker, desk calendar printable, tear-off calendar, weekly planner printable, printable daily schedule, hourly planner printable, 24 hour planner 15 minute">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tearoff", "url": "https://shirley-claw.github.io/tearoff/", "description": "Tearoff makes printable A4 and US Letter calendars with your own photos: photo wall calendar, desk flip cards, a tear-off daily pad, hourly day or week schedules in 15, 30 or 60-minute slots, weekly and monthly planners, a year poster or a year at a glance. 12 styles, 20 languages, your birthdays written into the days. Free, in your browser; photos never leave your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "datePublished": "2026-11-10", "author": {"@type": "Organization", "name": "Shirley Claw", "url": "https://shirley-claw.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shirley Claw", "item": "https://shirley-claw.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tearoff", "item": "https://shirley-claw.github.io/tearoff/"}]}</script>
 <!-- seo:end -->
 
@@ -148,6 +148,33 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .week .r .ln{background:repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px),color-mix(in srgb,var(--line) 70%,transparent) calc(4.6cqw - 1px) 4.6cqw);padding:1.2cqw 2cqw;font-size:2.4cqw}
 .week .r .ln i{display:block;font-style:normal;color:var(--acc);font-weight:600}
 
+/* day schedule */
+.sch>.in{padding:5.5cqw 6cqw}
+.sch .hdr{margin-bottom:1.6cqw}.sch .hdr .mn{font-size:min(var(--hs,8.5cqw),9cqw)}
+.sch .evs{font-size:2.4cqw;color:var(--acc);font-weight:600;margin:0 0 1.4cqw;display:flex;flex-wrap:wrap;gap:.4cqw 2.4cqw}
+.sch .body{flex:1;min-height:0;display:flex;gap:4cqw}
+.sch .tc{flex:1;min-width:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.sch .hb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:var(--tw,10cqw) 1fr;border-top:1px solid var(--ink)}
+.sch .hb:first-child{border-top-width:2px}
+.sch .t{font:600 var(--ts,2cqw)/1 var(--fn);color:var(--mut);padding:.5cqw 0 0;white-space:nowrap}
+.sch .t.mid{color:var(--acc)}
+.sch .w{min-width:0;background:repeating-linear-gradient(transparent 0 calc(100%/var(--q) - 1px),color-mix(in srgb,var(--line) 85%,transparent) calc(100%/var(--q) - 1px) calc(100%/var(--q)))}
+.sch .nt{flex:0 0 30%;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.sch .nt b{font:700 2cqw var(--fb);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);padding:.8cqw 0}
+.sch .nt div{flex:1;background:repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px),var(--line) calc(4.6cqw - 1px) 4.6cqw)}
+.sch .blank{display:inline-block;min-width:30cqw;border-bottom:1.5px solid var(--line);height:.9em}
+/* week grid */
+.sch.wk .hb{grid-template-columns:var(--tw,7.5cqw) repeat(7,1fr)}
+.sch.wk .w{border-left:1px solid var(--line)}.sch.wk .w.we{background-color:var(--webg)}
+.sch .dh{display:grid;grid-template-columns:var(--tw,7.5cqw) repeat(7,1fr);font-family:var(--fh)}
+.sch .dh>div{padding:0 .6cqw 1cqw;min-width:0;overflow:hidden}
+.sch .dh b{display:block;font:var(--dw,700) 3.6cqw/1 var(--fn)}.sch .dh small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:1.6cqw;color:var(--mut);margin-top:.3cqw}
+.sch .dh .we b{color:var(--we)}.sch .dh i{display:block;font-style:normal;font-size:1.4cqw;color:var(--acc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch.wk .t{font-size:var(--ts,1.6cqw)}.land .sch{--ts:1.4cqw}.land .sch.wk{--tw:5.5cqw}.land .sch .dh b{font-size:2.6cqw}.land .sch .dh small{font-size:1.2cqw}.land .sch .dh i{font-size:1.1cqw}
+.land .sch .t{--tw:7cqw}.land .sch>.in{padding:4cqw 5cqw}.land .sch .hdr .mn{font-size:5.5cqw}.land .sch .evs{font-size:1.6cqw}
+.t-hand.sch .t{font-size:2.8cqw}.t-hand.sch.wk .t{font-size:2.2cqw}.land .t-hand.sch .t{font-size:2.2cqw}.land .t-hand.sch.wk .t{font-size:1.9cqw}.q1 .sch .w{background:none}
+.t-pop.sch .hdr{margin:-5.5cqw -6cqw 2.4cqw}.land .t-pop.sch .hdr{margin:-4cqw -5cqw 2cqw;padding:3cqw 5cqw 1.5cqw}
+
 /* ===== themes ===== */
 .t-paper{--paper:#fffdf8;--ink:#2b2622;--mut:#8b7f72;--acc:#c2410c;--line:#e2d9cb;--fh:Fraunces,serif;--fb:Inter,sans-serif;--fn:Fraunces,serif;--hw:900;--webg:#fbf5ec}
 .t-swiss{--paper:#fff;--ink:#111;--mut:#111;--acc:#e10600;--line:#111;--fh:Inter,sans-serif;--fb:Inter,sans-serif;--hw:800;--hs:11cqw;--hls:-.05em;--mnum:block;--gap:0;--gridbg:transparent;--gb:0;--ds:4.2cqw;--dw:800;--webg:#fff;--hol:#ffe8e6}
@@ -219,6 +246,16 @@ body.bare .side,body.bare .bar{display:none}body.bare .app{display:block}body.ba
     <label class="chk"><input type="checkbox" data-k="wbg"> White background <span class="hint">· no solid colour fills, saves ink</span></label>
     <div class="hint" id="orhint"></div></div>
   <div class="sec"><h2><i>1</i>Format</h2><div class="opts" id="formats"></div></div>
+  <div class="sec" id="schsec"><h2>Hours</h2>
+    <div class="two">
+      <div><label class="l">From</label><select data-k="hfrom" id="hfrom"></select></div>
+      <div><label class="l">To</label><select data-k="hto" id="hto"></select></div>
+      <div><label class="l">Slots</label><select data-k="slot"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></div>
+      <div><label class="l">Per page</label><select data-k="sper"><option value="day">One day</option><option value="week">One week</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" data-k="blank"> Blank, undated <span class="hint">· one page to print as often as you like</span></label>
+    <div class="hint">"To" earlier than "From" runs past midnight, e.g. 06 → 01.</div>
+  </div>
   <div class="sec"><h2><i>2</i>Style</h2><div class="themes" id="themes"></div></div>
   <div class="sec" id="phsec"><h2><i>3</i>Photos <span class="hint" id="phhint"></span></h2>
     <button class="btn ghost" id="addph">+ Add photos (pick many at once)</button>
@@ -261,6 +298,7 @@ const FORMATS=[
  ['flip','Desk flip','2 cards per sheet, cut & bind',svg('<path class="o" d="M1 19.5h28" stroke-dasharray="2 1.5"/><rect class="f" x="3" y="4" width="11" height="13"/><rect class="f" x="3" y="22" width="11" height="13"/><path d="M17 8h9M17 12h9M17 26h9M17 30h9"/>'),1],
  ['daily','Tear-off daily','A day per card, huge numbers',svg('<path class="o" d="M15 1v37M1 19.5h28" stroke-dasharray="2 1.5"/><text x="8" y="15" font-size="8" text-anchor="middle" fill="#6d6156" stroke="none" font-weight="800">1</text><text x="22" y="15" font-size="8" text-anchor="middle" fill="#6d6156" stroke="none" font-weight="800">2</text><text x="8" y="33" font-size="8" text-anchor="middle" fill="#6d6156" stroke="none" font-weight="800">3</text><text x="22" y="33" font-size="8" text-anchor="middle" fill="#6d6156" stroke="none" font-weight="800">4</text>'),0],
  ['month','Planner','Big boxes to write in',svg('<path d="M4 8h22M4 14h22M4 20h22M4 26h22M4 32h22M11 8v24M18 8v24"/>'),0],
+ ['sched','Day schedule','Hour grid, 15/30/60 min',svg('<path d="M4 6h22M4 11h22M4 16h22M4 21h22M4 26h22M4 31h22M4 36h22M10 6v30"/><path d="M12 8.5h14M12 13.5h14M12 18.5h14M12 23.5h14M12 28.5h14M12 33.5h14" stroke-width=".8" stroke-dasharray="1.5 1.2"/>'),0],
  ['week','Weekly','One week per page',svg('<path d="M4 7h22M4 11.5h22M4 16h22M4 20.5h22M4 25h22M4 29.5h22M4 34h22M10 7v27"/>'),0],
  ['poster','Year poster','Big photo + all 12 months',svg('<rect class="f" x="1" y="1" width="28" height="16"/><path d="M4 21h5M12 21h5M21 21h5M4 27h5M12 27h5M21 27h5M4 33h5M12 33h5M21 33h5"/>'),1],
  ['year','Year at a glance','12 months, one sheet',svg('<path d="M4 6h5M12 6h5M21 6h5M4 14h5M12 14h5M21 14h5M4 22h5M12 22h5M21 22h5M4 30h5M12 30h5M21 30h5"/>'),0],
@@ -271,13 +309,14 @@ const THEMES=[['paper','Paper','#fffdf8','#2b2622','#c2410c','Fraunces'],['swiss
  ['kids','Crayon','#fffdf3','#2d2a6e','#ff5c8a','Fredoka'],['hand','Handwritten','#fdfaf2','#22305c','#e0533d','Caveat'],['mono','Typewriter','#fff','#1a1a1a','#999','Space Mono']];
 $('formats').innerHTML=FORMATS.map(([v,n,d,i])=>`<label class="opt"><input type="radio" name="format" value="${v}" data-k="format">${i}<div><b>${n}</b><small>${d}</small></div></label>`).join('');
 $('themes').innerHTML=THEMES.map(([v,n,bg,ink,acc,f])=>`<label class="th"><input type="radio" name="theme" value="${v}" data-k="theme"><div class="sw" style="background:${bg};color:${ink};font-family:'${f}'"><b>Aa 17</b><u style="background:${acc}"></u></div><span>${n}</span></label>`).join('');
+{const hh=h=>String(h%24).padStart(2,'0')+':00';$('hfrom').innerHTML=[...Array(24)].map((_,h)=>`<option value="${h}">${hh(h)}</option>`).join('');$('hto').innerHTML=[...Array(24)].map((_,i)=>`<option value="${i+1}">${i+1===24?'24:00':hh(i+1)}</option>`).join('')}
 const LANGS=[['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['cs','Čeština'],['sk','Slovenčina'],['hu','Magyar'],['sv','Svenska'],['da','Dansk'],['nb','Norsk'],['fi','Suomi'],['uk','Українська'],['ru','Русский'],['tr','Türkçe'],['ja','日本語'],['zh','中文']];
 const nav=(navigator.language||'en').slice(0,2);
 $('lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
 const now=new Date();
 const old=JSON.parse(localStorage.getItem('tearoff')||'{}');
 const S=Object.assign({from:`${now.getFullYear()+(now.getMonth()>=10?1:0)}-${now.getMonth()>=10?'01':String(now.getMonth()+1).padStart(2,'0')}`,count:12,format:'wall',theme:'paper',orient:'portrait',size:/-(US|CA|MX|PH)\b/.test(navigator.language)?'letter':'A4',
-  wstart:/US|CA|BR|JP/.test(navigator.language)?'0':'1',lang:LANGS.some(l=>l[0]===nav)?nav:'en',wknum:false,notes:true,spill:true,holes:true,wbg:false,caps:false,phsize:52,ev:''},
+  wstart:/US|CA|BR|JP/.test(navigator.language)?'0':'1',lang:LANGS.some(l=>l[0]===nav)?nav:'en',wknum:false,notes:true,spill:true,holes:true,wbg:false,caps:false,phsize:52,ev:'',hfrom:'6',hto:'24',slot:'30',sper:'day',blank:false},
   old.layout?{from:old.from,count:old.count,format:old.layout==='year'?'year':'month',orient:old.orient,wstart:old.wstart,lang:old.lang,wknum:old.wknum,notes:old.notes,spill:old.spill,ev:old.ev}:{},
   JSON.parse(localStorage.getItem('tearoff2')||'{}'),
   Object.fromEntries([...new URLSearchParams(location.search)].map(([k,v])=>[k,v==='true'?true:v==='false'?false:v])));
@@ -361,7 +400,23 @@ function draw(){
     for(const d=new Date(months[0]);d<end;d.setDate(d.getDate()+1)){const e=ev(d),y0=new Date(d.getFullYear(),0,1),doy=Math.round((d-y0)/864e5)+1,len=new Date(d.getFullYear(),1,29).getDate()===29?366:365;
       cards.push(`<div class="sheet ${T}${W} day${we(d)?' we':''}${e.length?' hol':''}" style="--h:${hue(d)}">${S.holes?'<div class="holes"><i></i><i></i></div>':''}<div class="in"><div class="band">${esc(cap(mName.format(d)))}<small>${d.getFullYear()}</small></div><div class="num">${d.getDate()}</div><div class="wd">${esc(cap(dLong.format(d)))}</div><div class="evs">${e.map(x=>`<b>${esc(x)}</b>`).join('')}</div>${S.notes?'<div class="lines"></div>':''}${miniDay(d)}<div class="ft"><span>${S.wknum?'W'+isoWeek(d):''}</span><span>${doy} / ${len}</span></div></div></div>`)}
     for(let i=0;i<cards.length;i+=4)pages.push(page(cards.slice(i,i+4).join('')+'<div class="sheet"></div>'.repeat(Math.max(0,4-cards.slice(i,i+4).length)),'four'))}
-  $('out').innerHTML=pages.join('');
+  else if(F==='sched'){const h0=+S.hfrom,h1=+S.hto<=h0?+S.hto+24:+S.hto,H=h1-h0,q=60/(+S.slot||30),wkp=S.sper==='week';
+    const tf=new Intl.DateTimeFormat(lang,{hour:'numeric'}),tl=h=>esc(tf.format(new Date(2024,0,1,h%24)));
+    const dFull=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric'});
+    const cols=wkp?1:Math.min(land?3:2,Math.max(1,Math.ceil(H*q/(land?32:50)))),per=Math.ceil(H/cols);
+    const hb=(h,inner)=>`<div class="hb"><span class="t${h%24===0&&h!==h0?' mid':''}">${tl(h)}</span>${inner}</div>`;
+    const dayBody=d=>{let c='';for(let k=0;k<cols;k++){const a=h0+k*per,b=Math.min(h1,a+per);if(a>=b)break;let r='';for(let h=a;h<b;h++)r+=hb(h,'<div class="w"></div>');c+=`<div class="tc" style="flex:${cols===1?'1 1 0':`0 0 calc((100% - ${(cols-1)*4}cqw) / ${cols})`};height:${(b-a)/per*100}%">${r}</div>`}
+      return `<div class="body">${c}${cols===1&&S.notes?'<div class="nt"><b>Notes</b><div></div></div>':''}</div>`};
+    const end=new Date(fy,fm-1+n,1);
+    if(!wkp){const days=[];if(S.blank)days.push(null);else for(const d=new Date(months[0]);d<end;d.setDate(d.getDate()+1))days.push(new Date(d));
+      pages=days.map(d=>{const e=d?ev(d):[];return page(sheet('sch',d||months[0],`<div class="hdr"><span class="mn">${d?esc(cap(dLong.format(d))):'<span class="blank"></span>'}</span><span class="yr">${d?esc(dFull.format(d))+(S.wknum?' · W'+isoWeek(d):''):''}</span></div>${e.length?`<div class="evs">${e.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${dayBody(d)}`))})}
+    else{const weeks=[];if(S.blank)weeks.push(null);else{const d=new Date(months[0]);d.setDate(1-((d.getDay()-ws+7)%7));while(d<end){weeks.push([...Array(7)].map((_,i)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+i)));d.setDate(d.getDate()+7)}}
+      pages=weeks.map(r=>{const lm=r?(r.find(x=>x>=months[0]&&x<end)||r[3]):months[0],dd=r||wdays;
+        const dh=`<div class="dh"><div></div>${dd.map(x=>`<div class="${we(x)?'we':''}"><b>${r?x.getDate():esc(cap(dShort.format(x)))}</b>${r?`<small>${esc(dShort.format(x))}</small>`+ev(x).map(e=>`<i>${esc(e)}</i>`).join(''):''}</div>`).join('')}</div>`;
+        let rows='';for(let h=h0;h<h1;h++)rows+=hb(h,dd.map(x=>`<div class="w${we(x)?' we':''}"></div>`).join(''));
+        return page(sheet('sch wk',lm,`<div class="hdr"><span class="mn">${r?esc(cap(mName.format(lm))):'<span class="blank"></span>'}</span><span class="yr">${r?(S.wknum?`W${wk(r)} · `:'')+esc(dMon.format(r[0]))+' – '+esc(dMon.format(r[6])):''}</span></div>${dh}<div class="body"><div class="tc">${rows}</div></div>`))})}
+    $('out').style.setProperty('--q',q);$('out').classList.toggle('q1',q===1)}
+  $('out').innerHTML=pages.join('');$('schsec').style.display=F==='sched'?'':'none';
   $('fname').textContent=fmt()[1];$('pcount').textContent=`· ${pages.length} ${us?'Letter':'A4'} page${pages.length>1?'s':''}${F==='flip'?' · cut along the dashes':F==='daily'?' · cut into 4 cards':''}`;
   fit();bindPhotos();renderSlots();
 }
