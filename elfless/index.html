@@ -92,4 +92,9 @@ function reveal(o){app.innerHTML=`<div class="card reveal"><div class="gift">ðŸŽ
  $('#show').onclick=()=>{$('#show').remove();$('#who').innerHTML=`<div class="name">${esc(o.t)}</div><p class="small">Keep it secret ðŸ¤«</p>`}}
 const m=location.hash.match(/^#r=(.+)$/);
 if(m){try{reveal(dec(m[1]))}catch(e){app.innerHTML='<div class="card">This link looks broken. Ask the organiser to send it again.</div>'}}else setup();
-</script></body></html>
+</script>
+<!-- gc:start -->
+<script>window.goatcounter={path:function(){return location.pathname+(location.hash.length>1?'#link':'')}};addEventListener('beforeprint',function(){var g=window.goatcounter;g&&g.count&&g.count({path:'print'+location.pathname,title:'Print',event:true})})</script>
+<script data-goatcounter="https://shirleyclaw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- gc:end -->
+</body></html>

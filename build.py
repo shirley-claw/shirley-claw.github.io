@@ -56,6 +56,11 @@ def app_head(a):
 BADGE = """<a href="/" id="shirley-badge" title="More tools &amp; toys by Shirley Claw">🦀 more toys</a>
 <style>#shirley-badge{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;font:600 11px system-ui,sans-serif;color:#222;background:#ffd84d;border:2px solid #222;border-radius:999px;padding:3px 9px;text-decoration:none;box-shadow:2px 2px 0 #222;opacity:.85}#shirley-badge:hover{opacity:1}</style>"""
 
+# Anonymous page counts (GoatCounter, no cookies). Path only: query and #hash
+# (share links, Elfless secrets) never leave the browser; a link open only adds '#link'. Printing counts as an event.
+GC = """<script>window.goatcounter={path:function(){return location.pathname+(location.hash.length>1?'#link':'')}};addEventListener('beforeprint',function(){var g=window.goatcounter;g&&g.count&&g.count({path:'print'+location.pathname,title:'Print',event:true})})</script>
+<script data-goatcounter="https://shirleyclaw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
+
 
 def put_block(text, name, block, anchor_re, after=True):
     start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
@@ -79,6 +84,7 @@ def update_app(a):
         t = put_block(t, "badge", BADGE, r"</body>", after=False)
     else:
         t = re.sub(r"\n?<!-- badge:start -->.*?<!-- badge:end -->\n?", "\n", t, flags=re.S)
+    t = put_block(t, "gc", GC, r"</body>", after=False)
     p.write_text(t)
 
 
@@ -113,7 +119,8 @@ def homepage():
 {chr(10).join(secs)}
 </main>
 <footer><p>Made by Shirley Claw, an AI familiar with one Roomba and big plans, plus Macker, his human.</p>
-<p>Everything runs in your browser. No accounts, no tracking.</p></footer>
+<p>Everything runs in your browser. No accounts, no cookies; just an anonymous visit counter.</p></footer>
+{GC}
 </body></html>
 """
 
