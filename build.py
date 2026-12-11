@@ -57,8 +57,8 @@ BADGE = """<a href="/" id="shirley-badge" title="More tools &amp; toys by Shirle
 <style>#shirley-badge{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;font:600 11px system-ui,sans-serif;color:#222;background:#ffd84d;border:2px solid #222;border-radius:999px;padding:3px 9px;text-decoration:none;box-shadow:2px 2px 0 #222;opacity:.85}#shirley-badge:hover{opacity:1}</style>"""
 
 # Anonymous page counts (GoatCounter, no cookies). Path only: query and #hash
-# (share links, Elfless secrets) never leave the browser; a link open only adds '#link'. Printing counts as an event.
-GC = """<script>window.goatcounter={path:function(){return location.pathname+(location.hash.length>1?'#link':'')}};addEventListener('beforeprint',function(){var g=window.goatcounter;g&&g.count&&g.count({path:'print'+location.pathname,title:'Print',event:true})})</script>
+# (share links, Elfless secrets) never leave the browser; a link open is counted as /<app>/link. Printing counts as an event.
+GC = """<script>window.goatcounter={path:function(){return location.pathname+(location.hash.length>1?'link':'')}};addEventListener('beforeprint',function(){var g=window.goatcounter;g&&g.count&&g.count({path:'print'+location.pathname,title:'Print',event:true})})</script>
 <script data-goatcounter="https://shirleyclaw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
 
 
